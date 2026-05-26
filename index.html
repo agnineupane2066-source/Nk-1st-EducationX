@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NK 1st Education - Bharat's Trusted Learning Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #3b82f6;
+            --accent: #f97316;
+            --accent-light: #fb923c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --gradient-start: #1e3a8a;
+            --gradient-end: #3730a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .top-bar {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 0;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            padding: 32px;
+            min-width: 800px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            margin-top: 20px;
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .mega-category {
+            padding: 16px;
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .mega-category:hover {
+            background: var(--bg-light);
+        }
+
+        .mega-category h4 {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mega-category ul {
+            list-style: none;
+        }
+
+        .mega-category li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .mega-category li:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-large {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3730a3 100%);
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-light);
+            position: relative;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-light);
+        }
+
+        .hero-stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .floating-card-1 {
+            top: 20%;
+            left: -20px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .floating-card-2 {
+            bottom: 20%;
+            right: -20px;
+            animation: float 5s ease-in-out infinite 1s;
+        }
+
+        .floating-card i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 28px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Exam Categories */
+        .exams {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .exams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .exam-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .exam-card:hover {
+            border-color: var(--primary-light);
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .exam-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .exam-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 22px;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .exam-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .exam-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .exam-arrow {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .exam-card:hover .exam-arrow {
+            opacity: 1;
+            right: 20px;
+        }
+
+        /* Stats Counter Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>');
+            opacity: 0.3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(to bottom, var(--white), rgba(255,255,255,0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        /* Results Section */
+        .results {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .result-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .result-content {
+            padding: 24px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .result-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .result-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .result-rank {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .rank-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .rank-label {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .testimonials-slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            min-width: calc(33.333% - 16px);
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .testimonial-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .testimonial-info p {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            margin-top: 16px;
+            font-size: 16px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: var(--white);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 15px;
+            opacity: 0.7;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-light);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonial-card {
+                min-width: calc(50% - 12px);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .mega-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                min-width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .top-bar-content {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Menu Panel */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            padding: 80px 24px 24px;
+            transition: right 0.3s ease;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .mobile-menu-list {
+            list-style: none;
+        }
+
+        .mobile-menu-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu-link {
+            display: block;
+            padding: 16px 0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .mobile-submenu {
+            padding-left: 20px;
+            display: none;
+        }
+
+        .mobile-submenu.active {
+            display: block;
+        }
+
+        .mobile-submenu li {
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .mobile-cta {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mobile-cta .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div>
+                <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> 1800-123-4567 (Toll Free)
+                <span style="margin: 0 16px;">|</span>
+                <i class="fas fa-envelope" style="margin-right: 8px;"></i> support@nk1st.com
+            </div>
+            <div>
+                <a href="#"><i class="fab fa-youtube"></i> Free Learning</a>
+                <a href="#"><i class="fas fa-book"></i> Study Material</a>
+                <a href="#"><i class="fas fa-chalkboard-teacher"></i> Become an Educator</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                NK 1st Education
+            </a>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Courses <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                    </span>
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid">
+                            <div class="mega-category">
+                                <h4><i class="fas fa-atom"></i> Competitive Exams</h4>
+                                <ul>
+                                    <li>IIT JEE Preparation</li>
+                                    <li>NEET Medical Entrance</li>
+                                    <li>ESE Engineering Services</li>
+                                    <li>GATE Examination</li>
+                                    <li>AE/JE State Exams</li>
+                                    <li>Olympiad Foundation</li>
+                                </ul>
+                            </div>
+                            <div class="mega-category">
+                                <h4><i class="fas fa-school"></i> School Preparation</h4>
+                                <ul>
+                                    <li>Class 6-8 Foundation</li>
+                                    <li>Class 9-10 Board Prep</li>
+                                    <li>Class 11-12 Science</li>
+                                    <li>Class 11-12 Commerce</li>
+                                    <li>Class 11-12 Arts</li>
+                                    <li>NCERT Solutions</li>
+                                </ul>
+                            </div>
+                            <div class="mega-category">
+                                <h4><i class="fas fa-university"></i> Government Exams</h4>
+                                <ul>
+                                    <li>UPSC Civil Services</li>
+                                    <li>SSC CGL/CHSL</li>
+                                    <li>Banking PO/Clerk</li>
+                                    <li>Railway Exams</li>
+                                    <li>Defence Services</li>
+                                    <li>Teaching Exams</li>
+                                </ul>
+                            </div>
+                            <div class="mega-category">
+                                <h4><i class="fas fa-briefcase"></i> Professional Courses</h4>
+                                <ul>
+                                    <li>CA Foundation/Inter/Final</li>
+                                    <li>CS Executive/Professional</li>
+                                    <li>CFA Program</li>
+                                    <li>MBA Entrance (CAT/XAT)</li>
+                                    <li>Law Entrance (CLAT)</li>
+                                    <li>Design & Architecture</li>
+                                </ul>
+                            </div>
+                            <div class="mega-category">
+                                <h4><i class="fas fa-laptop-code"></i> Upskilling</h4>
+                                <ul>
+                                    <li>Web Development</li>
+                                    <li>Data Science</li>
+                                    <li>Digital Marketing</li>
+                                    <li>Spoken English</li>
+                                    <li>Personality Development</li>
+                                    <li>MS Office & Tools</li>
+                                </ul>
+                            </div>
+                            <div class="mega-category">
+                                <h4><i class="fas fa-globe"></i> Study Abroad</h4>
+                                <ul>
+                                    <li>IELTS Preparation</li>
+                                    <li>TOEFL Coaching</li>
+                                    <li>GRE/GMAT</li>
+                                    <li>SAT Preparation</li>
+                                    <li>University Guidance</li>
+                                    <li>Visa Assistance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#results" class="nav-link">Results</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#centers" class="nav-link">Centers</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#resources" class="nav-link">Free Resources</a>
+                </li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline">Log In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-close" onclick="toggleMobileMenu()">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="mobile-menu-list">
+            <li class="mobile-menu-item">
+                <a href="#" class="mobile-menu-link" onclick="toggleSubmenu(this)">
+                    Courses <i class="fas fa-chevron-down" style="float: right;"></i>
+                </a>
+                <ul class="mobile-submenu">
+                    <li>IIT JEE & NEET</li>
+                    <li>School Prep (6-12)</li>
+                    <li>Government Exams</li>
+                    <li>Professional Courses</li>
+                    <li>Upskilling</li>
+                </ul>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="#results" class="mobile-menu-link">Results</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="#testimonials" class="mobile-menu-link">Testimonials</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="#centers" class="mobile-menu-link">Centers</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="#resources" class="mobile-menu-link">Free Resources</a>
+            </li>
+        </ul>
+        <div class="mobile-cta">
+            <a href="#" class="btn btn-outline">Log In</a>
+            <a href="#" class="btn btn-primary">Get Started Free</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    Bharat's Trusted &<<br>
+                    <span>Affordable Education</span><br>
+                    Platform
+                </h1>
+                <p>
+                    Unlock your potential by joining NK 1st Education — The most comprehensive and accessible learning solution for students from Class 6 to Post-Graduation. Quality education should never be a privilege.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-accent btn-large">
+                        <i class="fas fa-play-circle"></i> Explore Courses
+                    </a>
+                    <a href="#" class="btn btn-outline btn-large" style="border-color: white; color: white;">
+                        <i class="fas fa-download"></i> Download App
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">10M+</div>
+                        <div class="hero-stat-label">Happy Students</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">5000+</div>
+                        <div class="hero-stat-label">Video Lectures</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">98%</div>
+                        <div class="hero-stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div style="width: 100%; max-width: 500px; height: 500px; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); border-radius: 24px; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.2); position: relative;">
+                    <div style="text-align: center; color: white;">
+                        <i class="fas fa-user-graduate" style="font-size: 120px; opacity: 0.3; margin-bottom: 20px;"></i>
+                        <div style="font-size: 24px; font-weight: 700;">NK 1st Education</div>
+                        <div style="font-size: 16px; opacity: 0.7; margin-top: 8px;">Empowering Dreams</div>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <i class="fas fa-check-circle"></i>
+                    <span>AIR 1 in JEE 2024</span>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <i class="fas fa-star"></i>
+                    <span>4.9 App Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Why Students Love NK 1st</h2>
+                <p>We provide comprehensive learning experiences with India's most qualified educators and cutting-edge technology</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Daily Live Classes</h3>
+                    <p>Interactive live sessions with real-time doubt solving and engaging discussions with expert faculty</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>10M+ Resources</h3>
+                    <p>Comprehensive tests, sample papers, notes, and study material curated by subject matter experts</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Doubt Support</h3>
+                    <p>Round-the-clock doubt solving sessions with dedicated mentors and peer discussion forums</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>100+ Offline Centers</h3>
+                    <p>Tech-enabled Vidyapeeth and Pathshala centers across 175+ cities for hybrid learning</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exam Categories -->
+    <section class="exams" id="results">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Exam Categories</h2>
+                <p>NK 1st is preparing students for 35+ exam categories. Find the one you are preparing for</p>
+            </div>
+            <div class="exams-grid">
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-atom"></i></div>
+                    <h3>IIT JEE</h3>
+                    <p>Engineering entrance preparation with complete syllabus coverage and advanced problem solving</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>NEET</h3>
+                    <p>Medical entrance coaching with biology-focused curriculum and NCERT-based preparation</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-school"></i></div>
+                    <h3>Foundation (6-10)</h3>
+                    <p>Building strong basics for school boards and competitive exam foundation courses</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>UPSC & State PSC</h3>
+                    <p>Civil services preparation with comprehensive coverage of Prelims, Mains, and Interview</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Banking & SSC</h3>
+                    <p>Complete preparation for IBPS, SBI, RBI, SSC CGL, CHSL, and other government jobs</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>CA & CS</h3>
+                    <p>Chartered Accountancy and Company Secretary courses with industry-expert faculty</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Programming & Tech</h3>
+                    <p>Web development, data science, AI/ML, and coding courses for future tech leaders</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+                <div class="exam-card animate-on-scroll">
+                    <div class="exam-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h3>Study Abroad</h3>
+                    <p>IELTS, TOEFL, GRE, GMAT preparation with university admission guidance</p>
+                    <i class="fas fa-arrow-right exam-arrow"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 60px;">
+                <h2 style="color: white;">A Platform Trusted by Students Worldwide</h2>
+                <p style="color: rgba(255,255,255,0.8);">Don't Just Take Our Word For It. Delve into the Numbers and Witness the Excellence!</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label">Million+ Happy Students</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Million+ Mock Tests</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-video"></i></div>
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Thousand+ Video Lectures</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="stat-number" data-target="25">0</div>
+                    <div class="stat-label">Thousand+ Practice Papers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Academic Excellence : Results</h2>
+                <p>Giving wings to millions of dreams, a million more to go</p>
+            </div>
+            <div class="results-grid">
+                <div class="result-card animate-on-scroll">
+                    <div class="result-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="result-content">
+                        <span class="result-badge">AIR 1</span>
+                        <h3>JEE Advanced 2024</h3>
+                        <p>Our student secured All India Rank 1 with perfect score in one of the toughest engineering entrance exams</p>
+                        <div class="result-rank">
+                            <div>
+                                <div class="rank-number">AIR 1</div>
+                                <div class="rank-label">IIT Bombay</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-card animate-on-scroll">
+                    <div class="result-image" style="background: linear-gradient(135deg, #059669, #047857);">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="result-content">
+                        <span class="result-badge" style="background: #059669;">NEET Topper</span>
+                        <h3>NEET UG 2024</h3>
+                        <p>Multiple students secured top 100 ranks with full marks in Biology, achieving their medical dreams</p>
+                        <div class="result-rank">
+                            <div>
+                                <div class="rank-number">AIR 3</div>
+                                <div class="rank-label">AIIMS Delhi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-card animate-on-scroll">
+                    <div class="result-image" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="result-content">
+                        <span class="result-badge" style="background: #7c3aed;">UPSC Ranker</span>
+                        <h3>UPSC CSE 2023</h3>
+                        <p>Consistent performers in civil services with structured approach to Prelims, Mains, and Personality Test</p>
+                        <div class="result-rank">
+                            <div>
+                                <div class="rank-number">AIR 7</div>
+                                <div class="rank-label">IAS Officer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Students ❤️ NK 1st Education</h2>
+                <p>Hear from our students who achieved their dreams with us</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonials-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">RK</div>
+                            <div class="testimonial-info">
+                                <h4>Rahul Kumar</h4>
+                                <p>JEE Advanced 2024 AIR 52</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"I started my preparation with NK 1st in 11th grade. The structured curriculum and dedicated faculty helped me achieve my IIT dream. The daily practice sheets and mock tests were game changers."</p>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #ec4899, #db2777);">PS</div>
+                            <div class="testimonial-info">
+                                <h4>Priya Sharma</h4>
+                                <p>NEET UG 2024 AIR 89</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The biology faculty at NK 1st is exceptional. Their NCERT-based approach and daily doubt sessions helped me secure a top rank. I couldn't have done it without their guidance and support."</p>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">AM</div>
+                            <div class="testimonial-info">
+                                <h4>Amit Mishra</h4>
+                                <p>UPSC CSE 2023 AIR 15</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"NK 1st's UPSC program transformed my preparation. The editorial analysis, current affairs modules, and answer writing practice were instrumental in my success. Highly recommended!"</p>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">SG</div>
+                            <div class="testimonial-info">
+                                <h4>Sneha Gupta</h4>
+                                <p>CA Final Rank Holder</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The CA faculty here are industry experts who explain complex concepts with real-world examples. The revision batches and test series helped me clear all levels in first attempt."</p>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn" onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Join The NK 1st Family, Today!</h2>
+            <p>Start your journey towards academic excellence. Download our app or explore courses online.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-white btn-large">
+                    <i class="fab fa-apple"></i> App Store
+                </a>
+                <a href="#" class="btn btn-accent btn-large">
+                    <i class="fab fa-google-play"></i> Play Store
+                </a>
+                <a href="#" class="btn btn-outline btn-large" style="border-color: white; color: white;">
+                    <i class="fas fa-laptop"></i> Web Version
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>
+                        <div class="logo-icon" style="width: 40px; height: 40px; font-size: 18px;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        NK 1st Education
+                    </h3>
+                    <p>Empowering every student with quality education. We believe in making learning comprehensive, accessible, and affordable for students from all sections of society.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Our Courses</h4>
+                    <ul>
+                        <li><a href="#">IIT JEE</a></li>
+                        <li><a href="#">NEET</a></li>
+                        <li><a href="#">UPSC</a></li>
+                        <li><a href="#">Banking</a></li>
+                        <li><a href="#">CA/CS</a></li>
+                        <li><a href="#">School Prep</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Study Resources</h4>
+                    <ul>
+                        <li><a href="#">NCERT Solutions</a></li>
+                        <li><a href="#">Previous Year Papers</a></li>
+                        <li><a href="#">Sample Papers</a></li>
+                        <li><a href="#">Revision Notes</a></li>
+                        <li><a href="#">Daily Practice</a></li>
+                        <li><a href="#">Mock Tests</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Student Support</a></li>
+                        <li><a href="#">Counselling</a></li>
+                        <li><a href="#">Center Locator</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2026 NK 1st Education Pvt Ltd. All rights reserved.</div>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.querySelector('.mobile-menu-overlay').classList.toggle('active');
+        }
+
+        function toggleSubmenu(element) {
+            const submenu = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            if (submenu) {
+                submenu.classList.toggle('active');
+                icon.style.transform = submenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+            }
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter Animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target >= 10 ? 'M+' : 'K+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (target >= 10 ? 'M+' : 'K+');
+                }
+            }, 30);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    animateCounter(entry.target, target);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(el => {
+            statsObserver.observe(el);
+        });
+
+        // Testimonial Slider
+        let currentSlide = 0;
+        const track = document.getElementById('testimonialTrack');
+        const cards = track.querySelectorAll('.testimonial-card');
+        const totalSlides = cards.length;
+        let visibleSlides = window.innerWidth > 1024 ? 3 : window.innerWidth > 768 ? 2 : 1;
+
+        function updateSlider() {
+            const cardWidth = cards[0].offsetWidth + 24; // including gap
+            track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+        }
+
+        function moveSlider(direction) {
+            const maxSlide = totalSlides - visibleSlides;
+            currentSlide += direction;
+            
+            if (currentSlide < 0) currentSlide = maxSlide;
+            if (currentSlide > maxSlide) currentSlide = 0;
+            
+            updateSlider();
+        }
+
+        window.addEventListener('resize', () => {
+            visibleSlides = window.innerWidth > 1024 ? 3 : window.innerWidth > 768 ? 2 : 1;
+            currentSlide = 0;
+            updateSlider();
+        });
+
+        // Auto-slide testimonials
+        setInterval(() => {
+            moveSlider(1);
+        }, 5000);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Add hover effect to exam cards
+        document.querySelectorAll('.exam-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(8px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
